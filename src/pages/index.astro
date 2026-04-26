@@ -1,0 +1,82 @@
+---
+import Base from '@layouts/Base.astro';
+import CaseStudyCard from '@components/CaseStudyCard.astro';
+import { getCollection } from 'astro:content';
+
+const allCaseStudies = await getCollection('case-studies');
+const featured = allCaseStudies
+  .filter(s => s.data.featured)
+  .sort((a, b) => a.data.order - b.data.order);
+---
+
+<Base title="Luke Plant">
+  <!-- Hero -->
+  <section class="max-w-6xl mx-auto px-6 pt-20 pb-16 sm:pt-28 sm:pb-24">
+    <h1 class="font-display text-5xl sm:text-7xl lg:text-8xl font-light leading-none text-ink mb-6 max-w-3xl">
+      Product designer.
+    </h1>
+    <p class="text-lg sm:text-xl text-muted max-w-xl leading-relaxed mb-10">
+      I design wakeboards, hydrofoils, and performance gear for water sports —
+      work that has to perform in the water before it earns a place in a catalog.
+    </p>
+    <div class="flex items-center gap-6">
+      <a href="/work" class="inline-flex items-center gap-2 bg-ink text-bg text-sm font-medium px-5 py-2.5 hover:bg-muted transition-colors">
+        View work
+      </a>
+      <a href="/about" class="text-sm text-muted hover:text-ink transition-colors link-underline">
+        About me
+      </a>
+    </div>
+  </section>
+
+  <!-- Featured work -->
+  <section class="max-w-6xl mx-auto px-6 pb-24">
+    <div class="flex items-baseline justify-between mb-10">
+      <h2 class="label">Selected work</h2>
+      <a href="/work" class="text-sm text-muted hover:text-ink transition-colors link-underline">All projects →</a>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
+      {featured.map(entry => (
+        <CaseStudyCard
+          slug={entry.slug}
+          title={entry.data.title}
+          client={entry.data.client}
+          year={entry.data.year}
+          tags={entry.data.tags}
+          summary={entry.data.summary}
+          heroImage={entry.data.heroImage}
+          heroImageAlt={entry.data.heroImageAlt}
+        />
+      ))}
+    </div>
+  </section>
+
+  <!-- Brief intro -->
+  <section class="border-t border-border">
+    <div class="max-w-6xl mx-auto px-6 py-16 grid sm:grid-cols-2 gap-10 items-center">
+      <div>
+        <h2 class="font-display text-3xl font-light text-ink mb-4">
+          Craft at the intersection of design and engineering.
+        </h2>
+        <p class="text-muted leading-relaxed mb-4">
+          I studied product design at the University of Oregon, then spent several years at
+          Liquid Force as a design engineer — close enough to manufacturing to understand
+          what actually ships.
+        </p>
+        <p class="text-muted leading-relaxed mb-6">
+          Available for freelance and contract work in performance hardware
+          and consumer products.
+        </p>
+        <a href="/contact" class="text-sm font-medium text-ink link-underline">
+          Get in touch →
+        </a>
+      </div>
+      <div class="bg-bg-secondary aspect-[4/3]">
+        <!-- TODO: Replace with working photo (CAD station, shop, or on the water) -->
+        <div class="w-full h-full flex items-center justify-center text-faint text-sm font-mono">
+          [photo]
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

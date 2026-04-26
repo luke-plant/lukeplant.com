@@ -1,0 +1,49 @@
+---
+import Base from '@layouts/Base.astro';
+---
+
+<Base
+  title="Colophon"
+  description="How lukeplant.com was built."
+>
+  <div class="max-w-2xl mx-auto px-6 pt-16 pb-24">
+    <h1 class="font-display text-5xl font-light text-ink mb-12">Colophon</h1>
+
+    <div class="prose prose-lg max-w-none prose-headings:font-display prose-headings:font-normal prose-p:text-muted prose-p:leading-relaxed prose-strong:text-ink prose-strong:font-medium">
+      <p>
+        This site was built custom in <a href="https://astro.build">Astro</a>, a
+        content-first framework that ships zero JavaScript by default. The choice was
+        deliberate: a portfolio that's mostly static content doesn't need a React app.
+        Using Astro instead of Next.js is itself the technical judgment call.
+      </p>
+
+      <h2>Stack</h2>
+      <p>
+        <strong>Astro 5</strong> for the framework.
+        React islands for the few interactive components that earn the JavaScript cost.
+        Tailwind CSS for styling — design-in-the-browser at this scale with no CSS architecture overhead.
+        MDX for case studies, which are mostly Markdown with the option to embed components inline.
+        Astro content collections for typed, schema-validated case study data.
+      </p>
+      <p>
+        Deployed to Vercel. The repo is public on GitHub.
+      </p>
+
+      <h2>Typography</h2>
+      <p>
+        <strong>Fraunces</strong> (variable, Google Fonts) for display headings — an optical-size
+        variable serif that reads well at large sizes without being stiff.
+        <strong>Inter</strong> for body and UI text.
+        <strong>JetBrains Mono</strong> for labels and metadata.
+      </p>
+
+      <h2>Design principles</h2>
+      <p>
+        Image-led, typography-driven. The work carries the visual weight; type does the
+        structural work. Motion is rare and purposeful — one or two well-chosen moments
+        per page at most. Fast pages are part of the craft: Lighthouse performance ≥ 95
+        is a requirement, not a stretch goal.
+      </p>
+    </div>
+  </div>
+</Base>

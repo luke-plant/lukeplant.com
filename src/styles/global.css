@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    font-feature-settings: 'kern' 1, 'liga' 1, 'calt' 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  html {
+    @apply bg-bg text-ink;
+    scroll-behavior: smooth;
+  }
+
+  ::selection {
+    background: #111111;
+    color: #ffffff;
+  }
+
+  img {
+    @apply max-w-full h-auto;
+  }
+
+  figcaption {
+    @apply text-sm text-muted mt-2 font-mono;
+  }
+}
+
+@layer components {
+  .label {
+    @apply text-xs font-mono tracking-widest uppercase text-faint;
+  }
+
+  .link-underline {
+    @apply underline underline-offset-4 decoration-border hover:decoration-ink transition-colors;
+  }
+
+  .tag {
+    @apply inline-block text-xs font-mono tracking-wide bg-bg-secondary text-muted px-2 py-0.5 rounded;
+  }
+}

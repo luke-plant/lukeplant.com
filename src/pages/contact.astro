@@ -1,0 +1,69 @@
+---
+import Base from '@layouts/Base.astro';
+---
+
+<Base
+  title="Contact"
+  description="Get in touch with Luke Plant about freelance, contract, or full-time design work."
+>
+  <div class="max-w-3xl mx-auto px-6 pt-16 pb-24">
+    <h1 class="font-display text-5xl font-light text-ink mb-6">Contact</h1>
+    <p class="text-muted text-lg leading-relaxed mb-14 max-w-lg">
+      I'm available for freelance and contract work in performance hardware
+      and consumer products. The best projects start with a specific problem —
+      tell me what you're building.
+    </p>
+
+    <!-- What I take on -->
+    <div class="border-t border-border pt-10 mb-14">
+      <h2 class="label mb-6">What I take on</h2>
+      <div class="grid sm:grid-cols-2 gap-6">
+        {[
+          {
+            title: 'Concept to prototype',
+            description: 'Early-stage hardware projects that need a designer who can run the full loop — from brief to physical prototype.',
+          },
+          {
+            title: 'Performance equipment',
+            description: 'Action sports, outdoor, or recreational gear where the product gets tested in real conditions.',
+          },
+          {
+            title: 'Industrial design',
+            description: 'Consumer hardware that requires serious engineering collaboration and DFM discipline.',
+          },
+          {
+            title: 'Design systems for physical products',
+            description: 'Bringing visual and form consistency across a product line — CMF, renderings, catalog assets.',
+          },
+        ].map(item => (
+          <div class="space-y-1">
+            <h3 class="text-sm font-medium text-ink">{item.title}</h3>
+            <p class="text-sm text-muted leading-relaxed">{item.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Contact -->
+    <div class="border-t border-border pt-10">
+      <h2 class="label mb-6">Get in touch</h2>
+      <div class="space-y-4">
+        <div>
+          <p class="text-sm text-muted mb-1">Email (preferred)</p>
+          <a href="mailto:design@lukeplant.com" class="text-ink font-medium link-underline">
+            design@lukeplant.com
+          </a>
+        </div>
+        <div>
+          <p class="text-sm text-muted mb-1">LinkedIn</p>
+          <a
+            href="https://linkedin.com/in/lukeplant24/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-ink font-medium link-underline"
+          >linkedin.com/in/lukeplant24</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</Base>

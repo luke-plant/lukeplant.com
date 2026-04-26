@@ -1,0 +1,33 @@
+---
+const { pathname } = Astro.url;
+const isActive = (path: string) =>
+  path === '/' ? pathname === '/' : pathname.startsWith(path);
+---
+
+<header class="fixed top-0 inset-x-0 z-50 bg-bg/95 backdrop-blur-sm border-b border-border">
+  <nav class="max-w-6xl mx-auto px-6 h-14 flex items-center justify-between">
+    <a href="/" class="font-mono text-sm tracking-widest uppercase text-ink hover:text-muted transition-colors">
+      Luke Plant
+    </a>
+    <ul class="flex items-center gap-7 text-sm">
+      <li>
+        <a
+          href="/work"
+          class:list={['transition-colors', isActive('/work') ? 'text-ink' : 'text-muted hover:text-ink']}
+        >Work</a>
+      </li>
+      <li>
+        <a
+          href="/about"
+          class:list={['transition-colors', isActive('/about') ? 'text-ink' : 'text-muted hover:text-ink']}
+        >About</a>
+      </li>
+      <li>
+        <a
+          href="/contact"
+          class:list={['transition-colors', isActive('/contact') ? 'text-ink font-medium' : 'text-ink font-medium hover:text-muted']}
+        >Contact</a>
+      </li>
+    </ul>
+  </nav>
+</header>

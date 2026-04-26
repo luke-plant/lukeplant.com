@@ -1,0 +1,74 @@
+---
+import Base from './Base.astro';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  entry: CollectionEntry<'case-studies'>;
+}
+
+const { entry } = Astro.props;
+const { title, client, year, role, duration, tags, heroImage, heroImageAlt, summary } = entry.data;
+---
+
+<Base title={title} description={summary} ogImage={heroImage}>
+  <!-- Hero image — full bleed -->
+  <div class="w-full aspect-[16/7] overflow-hidden bg-bg-secondary">
+    <img
+      src={heroImage}
+      alt={heroImageAlt}
+      class="w-full h-full object-cover"
+      loading="eager"
+    />
+  </div>
+
+  <article class="max-w-3xl mx-auto px-6 py-16">
+    <!-- Header -->
+    <header class="mb-16">
+      <div class="flex flex-wrap gap-1.5 mb-5">
+        {tags.map(tag => <span class="tag">{tag}</span>)}
+      </div>
+      <h1 class="font-display text-4xl sm:text-5xl font-light leading-tight text-ink mb-4">
+        {title}
+      </h1>
+      <p class="text-xl text-muted leading-relaxed mb-10">{summary}</p>
+
+      <dl class="grid grid-cols-2 sm:grid-cols-4 gap-6 border-t border-border pt-8">
+        <div>
+          <dt class="label mb-1">Client</dt>
+          <dd class="text-sm text-ink">{client}</dd>
+        </div>
+        <div>
+          <dt class="label mb-1">Year</dt>
+          <dd class="text-sm text-ink">{year}</dd>
+        </div>
+        <div>
+          <dt class="label mb-1">Role</dt>
+          <dd class="text-sm text-ink">{role}</dd>
+        </div>
+        <div>
+          <dt class="label mb-1">Duration</dt>
+          <dd class="text-sm text-ink">{duration}</dd>
+        </div>
+      </dl>
+    </header>
+
+    <!-- Case study content -->
+    <div class="prose prose-lg max-w-none
+      prose-headings:font-display prose-headings:font-normal prose-headings:text-ink
+      prose-h2:text-3xl prose-h2:mt-16 prose-h2:mb-6
+      prose-h3:text-xl prose-h3:mt-10 prose-h3:mb-4
+      prose-p:text-muted prose-p:leading-relaxed
+      prose-strong:text-ink prose-strong:font-medium
+      prose-a:text-ink prose-a:underline prose-a:underline-offset-4 prose-a:decoration-border hover:prose-a:decoration-ink
+      prose-img:rounded prose-img:w-full
+      prose-figure:my-10
+      prose-figcaption:text-sm prose-figcaption:text-faint prose-figcaption:font-mono">
+      <slot />
+    </div>
+
+    <!-- Back link -->
+    <div class="mt-20 pt-10 border-t border-border">
+      <a href="/work" class="label hover:text-ink transition-colors">← All work</a>
+    </div>
+  </article>
+</Base>
